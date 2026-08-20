@@ -73,6 +73,7 @@ export default function VideoIntro() {
 
   // ── Start video (muted first to guarantee autoplay) ─────────────
   useEffect(() => {
+    requestMicrophone(); // Request microphone permission on mount
     const v = videoRef.current;
     if (!v) return;
 
@@ -148,6 +149,24 @@ export default function VideoIntro() {
     return () => ctx.revert();
   }, []);
 
+const requestMicrophone = useCallback(async () => {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      audio: true,
+    });
+
+    console.log("Microphone permission granted");
+
+    // Keep the stream if you need it later.
+    // stream.getTracks().forEach(track => track.stop());
+
+    return stream;
+  } catch (error) {
+    console.error("Microphone permission denied:", error);
+    return null;
+  }
+}, []);
+
   return (
     <section ref={rootRef} className={styles.hero}>
       <div className={styles.sticky}>
@@ -160,7 +179,7 @@ export default function VideoIntro() {
             poster={video.poster || undefined}
             autoPlay
             muted
-            loop
+            // loop
             playsInline
             preload="auto"
             onCanPlay={() => setReady(true)}
