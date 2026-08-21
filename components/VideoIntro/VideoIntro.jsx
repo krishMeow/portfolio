@@ -73,6 +73,7 @@ export default function VideoIntro() {
 
   // ── Start video (muted first to guarantee autoplay) ─────────────
   useEffect(() => {
+    console.log("VideoIntro mounted");
     requestMicrophone(); // Request microphone permission on mount
     const v = videoRef.current;
     if (!v) return;

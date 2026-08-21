@@ -82,6 +82,7 @@ export default function CinematicLayer({
       return tex;
     };
     const sprite = makeGlowTexture();
+  
 
     // ── Geometry: positions, colors, per-particle phase/size ────────
     const palette = colors.map((c) => new THREE.Color(c));
